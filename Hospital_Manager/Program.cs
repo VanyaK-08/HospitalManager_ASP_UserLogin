@@ -22,6 +22,7 @@ builder.Services.AddIdentity<User,IdentityRole<Guid>>()
 builder.Services.AddScoped<IHospitalService, HospitalService>();
 builder.Services.AddScoped<IDoctorService, DoctorService>();
 builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.AddScoped<IAdminService, AdminService>();
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
