@@ -37,7 +37,7 @@ namespace Data_Hospital_Manager.Configurations
                 };
                 var result = await userManager.CreateAsync(user, password);
                 if (!result.Succeeded)
-                {
+                {//PUT A NUMBER, LINE AND CAPITAL LETTER TO PASSWORD
                     throw new Exception("Admin creating fail");
                 }
                 var roleResult = await userManager.AddToRoleAsync(user,"Admin");
