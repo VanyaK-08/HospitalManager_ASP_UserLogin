@@ -13,7 +13,54 @@ namespace Hospital_Manager.Controllers
         {
             this.adminService = adminService;
         }
+        public async Task<IActionResult> PendingDoctors()
 
+        {
+
+            var doctors = await adminService.GetPendingDoctors();
+
+
+            return View(doctors);
+
+        }
+
+
+        [HttpPost]
+
+        [ValidateAntiForgeryToken]
+
+        public async Task<IActionResult> AcceptDoctor(int id)
+
+        {
+
+            var result = await adminService.AcceptDoctorAsync(id);
+
+
+            if (result == null) return NotFound();
+
+
+            return RedirectToAction("PendingDoctors");
+
+        }
+
+
+        [HttpPost]
+
+        [ValidateAntiForgeryToken]
+
+        public async Task<IActionResult> RejectDoctor(int id)
+
+        {
+
+            var result = await adminService.RejectDoctorAsync(id);
+
+
+            if (result == null) return NotFound();
+
+
+            return RedirectToAction("PendingDoctors");
+
+        }
         public IActionResult Index()
         {
             return View();

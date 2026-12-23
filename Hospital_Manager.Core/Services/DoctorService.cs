@@ -2,11 +2,6 @@
 using Data_Hospital_Manager.Entities;
 using Hospital_Manager.Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hospital_Manager.Core.Services
 {
@@ -17,28 +12,30 @@ namespace Hospital_Manager.Core.Services
         {
             context_new = context;
         }
-        public async Task<List<Doctor>> GetAllDoctorsAsync(string?search=null,string?speciality=null,string?SortOrder=null)
+        public async Task<List<Doctor>> GetAllDoctorsAsync(string? search = null, string? speciality = null, string? SortOrder = null)
         {
-         var query = context_new.Doctors.Include(d => d.Hospital).AsQueryable();
+            IQueryable<Doctor> query = context_new.Doctors
+                .Include(d => d.Hospital)
+                .Where(d => d.IsAccepted);
             if (!string.IsNullOrEmpty(search))
             {
-                query = query.Where(d => d.FirstName.Contains(search)||d.LastName.Contains(search));
+                query = query.Where(d => d.FirstName.Contains(search) || d.LastName.Contains(search));
             }
             if (!string.IsNullOrEmpty(speciality))
             {
                 query = query.Where(d => d.Specialty == speciality);
             }
-           
+
             switch (SortOrder)
             {
                 case "name_asc":
-                    query = query.OrderByDescending(d => d.FirstName).ThenBy(d=>d.LastName);
+                    query = query.OrderByDescending(d => d.FirstName).ThenBy(d => d.LastName);
                     break;
                 case "name_desc":
-                    query = query.OrderByDescending(d => d.FirstName).ThenByDescending(d=>d.LastName);
+                    query = query.OrderByDescending(d => d.FirstName).ThenByDescending(d => d.LastName);
                     break;
                 case "specialty":
-                    query = query.OrderByDescending(d => d.Specialty).ThenBy(d=>d.FirstName);
+                    query = query.OrderByDescending(d => d.Specialty).ThenBy(d => d.FirstName);
                     break;
                 default:
                     query = query.OrderBy(d => d.FirstName).ThenBy(d => d.LastName);
@@ -52,7 +49,11 @@ namespace Hospital_Manager.Core.Services
         }
         public async Task<Doctor?> GetDoctorDetailsAsync(int id)
         {
-            return await context_new.Doctors.Include(d => d.Hospital).Include(d => d.DoctorPatients).ThenInclude(d => d.Patient).FirstOrDefaultAsync(d => d.Id == id);
+            return await context_new.Doctors
+                .Include(d => d.Hospital)
+                .Include(d => d.DoctorPatients)
+                .ThenInclude(d => d.Patient)
+                .FirstOrDefaultAsync(d => d.Id == id && d.IsAccepted);
         }
         public async Task AddDoctorAsync(Doctor doctor)
         {

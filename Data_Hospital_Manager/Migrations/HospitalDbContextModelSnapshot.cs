@@ -168,7 +168,7 @@ namespace Data_Hospital_Manager.Migrations
                             Id = 1,
                             Address = "Kazanlak",
                             BedsCount = 200,
-                            CreatedOn = new DateTime(2026, 12, 11, 14, 59, 59, 40, DateTimeKind.Local).AddTicks(9289),
+                            CreatedOn = new DateTime(2026, 12, 23, 13, 8, 16, 611, DateTimeKind.Local).AddTicks(1863),
                             Email = "hospital1@gmail.com",
                             IsDeleted = false,
                             Name = "MBAL Kazanlak",
