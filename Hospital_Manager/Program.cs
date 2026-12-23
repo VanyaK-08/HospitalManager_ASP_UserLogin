@@ -29,7 +29,7 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
-     var userManager = services .GetRequiredService<UserManager<User>>();
+    var userManager = services.GetRequiredService<UserManager<User>>();
      await IdentitySeeder.SeedRolesAsync(roleManager);
     await IdentitySeeder.SeedAdminAsync(
         userManager, app.Configuration["Admin:Password"]!);
